@@ -1,6 +1,6 @@
 # Portfolio – Cristian
 
-A selection of recent personal projects. In my day-to-day engineering work I code mainly in **Python**, **MATLAB/Simulink** and **TPT**; the apps below are side projects for web and Android.
+A selection of recent personal projects. In my day-to-day engineering work I code mainly in **Python**, **MATLAB/Simulink** and **TPT**; the apps below are side projects for web and Android, plus an Android Automotive OS app built with a small team.
 
 > The source code of these projects is kept in private repositories. Code walkthroughs or read-only access for a review can be arranged on request.
 
@@ -58,6 +58,25 @@ An unofficial Android remote for Pioneer network AV receivers (built for and tes
 - Modern Compose UI modelled on the original app's features
 - Network and receiver probe tools used during development
 - Scripted release builds (signed APK and AAB for Google Play)
+
+---
+
+## Vehicle Dynamics: Android Automotive OS app
+
+A driver-facing Android Automotive OS app for an EV's drive dynamics, built in a small team. It covers drive-mode and chassis controls with vehicle-confirmed state, Driving Insights with an efficiency Drive Score, EcoDrive trip-cost estimates, a predictive assistant, and a Sport-mode Track view that streams live telemetry to the instrument cluster.
+
+**Live demo:** [aaos.oglice.cloud](https://aaos.oglice.cloud) (interactive concept, simulated data)
+
+**Stack:** Kotlin · Jetpack Compose · MVVM / clean architecture · Hilt · Coroutines and Flow · DataStore · Gradle convention plugins · Android Automotive OS (API 35) · VHAL / KUKSA (planned integration)
+
+**Highlights**
+
+- Drive mode, steering, suspension, regeneration, one-pedal and traction controls. A request shows as pending until the vehicle confirms it, and a rejection rolls back with its reason.
+- Instrument-cluster Track view in Sport mode, updated at 10 Hz: a g-meter with trail and peak, signed instant power (drive and regeneration), inverter, battery and brake temperatures, and state of charge, with amber/red thresholds. After one second without a frame, the cluster shows "Signal lost" instead of frozen values.
+- "Missing is not zero": every signal carries its own availability, so missing data shows as a dash, never as a misleading zero.
+- Two build variants share one domain layer: a synthetic build with scripted scenarios for demos, and a vehicle build ready for VHAL/KUKSA sources.
+- Token-based design system with light/dark, glossy/flat and accent themes, and OEM rebranding through runtime resource overlays (RRO).
+- 77 unit tests, a variant-isolation check and lint in a single CI gate; a Docker KUKSA drive simulator with an emulator speed bridge.
 
 ---
 
