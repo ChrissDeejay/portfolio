@@ -26,6 +26,24 @@ A personal and shared finance product: expense tracking, category budgets, plann
 
 ---
 
+## Urmavo – GPS vehicle tracking and fleet management (Android + Web)
+
+I started Urmavo to track my own car on a self-hosted Traccar server. The app is now in beta and lets users follow a whole fleet on a live map, replay individual trips and compare vehicle activity over time.
+
+**Stack** — Flutter / Dart (Riverpod) · Traccar REST API and WebSockets · MapLibre · Google Maps · Docker Compose
+
+**Highlights**
+
+- Live positions stream over WebSockets, with automatic reconnection and a polling fallback when WebSockets are unavailable
+- Motion detection uses GPS speed and distance to filter out drift and ignore false ignition signals while a parked plug-in hybrid charges
+- Model-specific decoders translate CAN and FMS data from Teltonika FMC250 and FMC650 trackers into readings such as engine speed, fuel level and coolant temperature
+- Fleet management uses Traccar groups and permissions. Vehicles inherit fleet speed limits and inactivity thresholds unless they have their own settings
+- Configurable alerts for geofence entry and exit, speeding and tracker inactivity
+- Trip, stop and speeding reports for individual vehicles or whole fleets, with Excel and PDF export
+- Automated tests cover fleet permissions, inherited limits and multi-vehicle report exports
+
+---
+
 ## Scara: building expense management
 
 A self-hosted, Romanian-language web app for managing the shared expenses of a residential building (six apartments).
